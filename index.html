@@ -418,6 +418,12 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .hero .btn.alt{color:var(--navy)}
 .hbg::after{background:linear-gradient(90deg,#FA8CDB 0%,rgba(250,140,219,.85) 12%,rgba(250,140,219,.55) 26%,rgba(250,140,219,.25) 42%,rgba(250,140,219,.08) 58%,transparent 72%),linear-gradient(0deg,rgba(250,140,219,.6) 0%,transparent 30%)!important}
 @media(max-width:760px){.hbg::after{background:linear-gradient(180deg,transparent 0%,transparent 40%,rgba(250,140,219,.15) 52%,rgba(250,140,219,.4) 64%,rgba(250,140,219,.7) 78%,rgba(250,140,219,.9) 90%,#FA8CDB 100%)!important}}
+/* brillo en el título de entrada */
+.hero h1{background:linear-gradient(110deg,#201460 0%,#201460 42%,#fff 50%,#201460 58%,#201460 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 4.5s ease-in-out 1.2s infinite;filter:drop-shadow(0 3px 0 rgba(255,255,255,.55))}
+.hero h1 span{background:linear-gradient(110deg,#F9527B 0%,#c2185b 42%,#fff 50%,#F9527B 58%,#c2185b 100%)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:shine 4.5s ease-in-out 1.2s infinite}
+.hero .w>div>h1{animation:hin .8s cubic-bezier(.2,.8,.2,1) .08s both,shine 4.5s ease-in-out 1.2s infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero h1 span,.hero .w>div>h1{animation:none!important}}
 </style>
 </head>
 <body>
