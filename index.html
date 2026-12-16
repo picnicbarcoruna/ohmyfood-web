@@ -312,18 +312,7 @@ section>.w{position:relative}
 .press .w{display:block!important}
 @media(min-width:761px){.stk.s1{top:-110px;right:-40px}}
 @media(prefers-reduced-motion:reduce){.ld{transition:none}}
-.bstage{position:relative;aspect-ratio:1;display:grid;place-items:center;perspective:900px}
-.bstage picture{position:relative;z-index:2;width:92%}
-.bspin{width:100%;height:auto;filter:drop-shadow(0 30px 40px #0009);animation:turn 7s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes turn{0%{transform:rotateY(-28deg) rotateZ(-3deg) translateY(0)}50%{transform:rotateY(28deg) rotateZ(3deg) translateY(-16px)}100%{transform:rotateY(-28deg) rotateZ(-3deg) translateY(0)}}
-.glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#FA8CDB88,#F9527B33 45%,transparent 70%);animation:glowp 3.5s ease-in-out infinite}
-@keyframes glowp{50%{transform:scale(1.08);opacity:.75}}
-.ring{position:absolute;inset:4%;border-radius:50%;border:2px dashed #FCE20066;animation:spin 30s linear infinite}
-.shadow{position:absolute;bottom:9%;left:22%;right:22%;height:24px;border-radius:50%;background:#0007;filter:blur(12px);animation:shd 7s ease-in-out infinite}
-@keyframes shd{50%{transform:scaleX(.8);opacity:.6}}
 .hero figure .bubble{z-index:3}
-@media(max-width:760px){.hero figure{order:-1;margin-top:-8px}.bstage{aspect-ratio:16/10;max-height:30vh;margin:auto}.bstage picture{width:62%}.hero .w{gap:14px}}
-.hero figure .bspin{aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;max-height:none!important;box-shadow:none}
 .hero figure .inf{aspect-ratio:auto!important;object-fit:contain!important;max-height:none!important}
 .prods{max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
 .prods .prod img{aspect-ratio:16/10}
@@ -397,6 +386,14 @@ footer p{margin:.2em 0;opacity:.9}
 @keyframes ldOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.ld{display:none}}
 @media(max-width:560px){.tk-steps{font-size:11.5px}}
+html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+@media(max-width:760px){
+ .rv.d,.rv.b{transform:translateY(30px)}.rv.d.on,.rv.b.on{transform:none}
+ .veg .stk,.solo .stk{display:none!important}
+ .veg{padding-top:36px!important}.veg h2{margin-bottom:18px!important}.veg .w{gap:0!important}
+ .nt{bottom:auto!important;top:76px;left:12px;right:12px}
+}
+@media(max-width:560px){.prods>a{scroll-snap-align:start}.prods{scroll-padding-left:20px}}
 </style>
 </head>
 <body>
@@ -598,7 +595,7 @@ const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)retur
 document.querySelectorAll('.cnt').forEach(e=>cio.observe(e));
 const NT=["Prueba la burger de costilla ahumada vegana","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
 const shownt=()=>{nt.querySelector('span').textContent=NT[ni++%NT.length];nt.classList.add('on');setTimeout(()=>nt.classList.remove('on'),4200)};
-setTimeout(()=>{shownt();setInterval(shownt,14000)},9000);
+setTimeout(()=>{shownt();setInterval(shownt,22000)},9000);
 
 const tp=document.getElementById('top');addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>600),{passive:true});
 const CC=['#FA8CDB','#F9527B','#FCE200','#fff'];
