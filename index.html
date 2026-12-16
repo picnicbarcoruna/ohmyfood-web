@@ -427,7 +427,7 @@ footer p{margin:.2em 0;opacity:.9}
       <h2>Hamburguesas veganas en A Coruña, sin renunciar a nada</h2>
       <p class="lead">Llevamos años haciendo burgers veganas que se piden por lo buenas que están, no por ser veganas.</p>
       <ul>
-        <li>Costilla ahumada vegana y bocadillo de calamares vegano</li>
+        <li>Burger de costilla ahumada vegana y bocadillo de calamares vegano</li>
         <li>California Smash Burgers: smash estilo americano, también en versión vegana</li>
         <li>Carta vegana amplia: burgers, nuggets de no pollo y snacks</li>
         <li>Mismo pedido para veganos y no veganos</li>
@@ -545,7 +545,7 @@ footer p{margin:.2em 0;opacity:.9}
 </footer>
 <nav class="dock" aria-label="Navegación móvil"><a href="#carta"><i>☰</i>Carta</a><a href="#veganas"><i>∞</i>Veganas</a><a class="go" href="https://pedidos.ohmyfood.online"><i>+</i>Pedir</a><a href="#instagram"><i>◎</i>Insta</a></nav>
 <script>{
-const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Costilla ahumada vegana", "Salsa barbacoa y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
+const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Burger de costilla ahumada vegana", "Salsa barbacoa y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
 const box=document.getElementById('prods');
 const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.webp" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.webp" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y croquetas.</p><b>Ver la carta +</b></div></a>`};
 render('all');
@@ -565,7 +565,7 @@ const fx=document.getElementById('fx');
 if(fx&&!RM){setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(55+Math.random()*35)+'%';h.style.setProperty('--dx',(Math.random()*60-30)+'px');fx.appendChild(h);setTimeout(()=>h.remove(),2700)},900);}
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target,n=+el.dataset.n;cio.unobserve(el);if(RM){el.textContent=n;return}const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1400);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
 document.querySelectorAll('.cnt').forEach(e=>cio.observe(e));
-const NT=["Prueba la costilla ahumada vegana","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
+const NT=["Prueba la burger de costilla ahumada vegana","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
 const shownt=()=>{nt.querySelector('span').textContent=NT[ni++%NT.length];nt.classList.add('on');setTimeout(()=>nt.classList.remove('on'),4200)};
 setTimeout(()=>{shownt();setInterval(shownt,14000)},9000);
 
