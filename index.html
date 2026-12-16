@@ -311,6 +311,18 @@ section>.w{position:relative}
 .press .w{display:block!important}
 @media(min-width:761px){.stk.s1{top:-110px;right:-40px}}
 @media(prefers-reduced-motion:reduce){.ld{transition:none}}
+.bstage{position:relative;aspect-ratio:1;display:grid;place-items:center;perspective:900px}
+.bstage picture{position:relative;z-index:2;width:92%}
+.bspin{width:100%;height:auto;filter:drop-shadow(0 30px 40px #0009);animation:turn 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes turn{0%{transform:rotateY(-28deg) rotateZ(-3deg) translateY(0)}50%{transform:rotateY(28deg) rotateZ(3deg) translateY(-16px)}100%{transform:rotateY(-28deg) rotateZ(-3deg) translateY(0)}}
+.glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#FA8CDB88,#F9527B33 45%,transparent 70%);animation:glowp 3.5s ease-in-out infinite}
+@keyframes glowp{50%{transform:scale(1.08);opacity:.75}}
+.ring{position:absolute;inset:4%;border-radius:50%;border:2px dashed #FCE20066;animation:spin 30s linear infinite}
+.shadow{position:absolute;bottom:9%;left:22%;right:22%;height:24px;border-radius:50%;background:#0007;filter:blur(12px);animation:shd 7s ease-in-out infinite}
+@keyframes shd{50%{transform:scaleX(.8);opacity:.6}}
+.hero figure .bubble{z-index:3}
+@media(max-width:760px){.bstage{aspect-ratio:4/3;max-height:40vh;margin:auto}.bstage picture{width:70%}}
+@media(prefers-reduced-motion:reduce){.bspin,.glow,.ring,.shadow{animation:none}}
 .faq{background-color:var(--soft)}
 details{background:var(--bg);border-radius:18px;padding:0 22px;margin-top:12px}
 summary{cursor:pointer;font-weight:800;font-size:19px;min-height:60px;display:flex;align-items:center}
@@ -356,7 +368,7 @@ footer p{margin:.2em 0;opacity:.9}
       </div>
     </div>
     <figure>
-      <div class="rotbox"><img class="rot show" src="img/cajas.jpg" alt="Cajas rosas de Oh My Food para llevar"></div><img class="inf" src="img/simbolo.png" alt="" aria-hidden="true">
+      <div class="bstage"><span class="glow"></span><span class="ring"></span><picture><source srcset="img/burger-hero.webp" type="image/webp"><img class="bspin" src="img/burger-hero.png" alt="Burger de costilla ahumada vegana con salsa barbacoa, pepinillos y chips en pan brioche" width="560" height="415" fetchpriority="high"></picture><span class="shadow"></span></div><img class="inf" src="img/simbolo.png" alt="" aria-hidden="true">
       <div class="bubble">Pedir una burger es<br>como decir te quiero</div>
     </figure>
   </div>
