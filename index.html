@@ -414,7 +414,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .hero h1{color:var(--navy)}
 .hero h1 span{background:linear-gradient(90deg,var(--coral),#c2185b)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .hero .chip,.hero .live{background:#ffffff59!important;border-color:#2014604d!important;color:var(--navy)}
-.hero .type{color:var(--yel)!important;display:inline-block;background:var(--navy);padding:6px 16px 8px;border-radius:14px;box-shadow:0 6px 18px rgba(32,20,96,.25)}
+.hero .type{color:var(--yel)!important;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;text-shadow:0 3px 0 var(--navy)}.hero .type::after{background:var(--navy)}
 .hero .btn.alt{color:var(--navy)}
 .hbg::after{background:linear-gradient(90deg,#FA8CDB 0%,rgba(250,140,219,.85) 12%,rgba(250,140,219,.55) 26%,rgba(250,140,219,.25) 42%,rgba(250,140,219,.08) 58%,transparent 72%),linear-gradient(0deg,rgba(250,140,219,.6) 0%,transparent 30%)!important}
 @media(max-width:760px){.hbg::after{background:linear-gradient(180deg,transparent 0%,transparent 40%,rgba(250,140,219,.15) 52%,rgba(250,140,219,.4) 64%,rgba(250,140,219,.7) 78%,rgba(250,140,219,.9) 90%,#FA8CDB 100%)!important}}
