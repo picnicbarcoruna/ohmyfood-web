@@ -402,6 +402,10 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq:hover .mq-t{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
+/* fundido suave de la foto de portada */
+.hero::before{display:none!important}
+.hbg::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(32,20,96,.85) 12%,rgba(32,20,96,.55) 26%,rgba(32,20,96,.25) 42%,rgba(32,20,96,.08) 58%,transparent 72%),linear-gradient(0deg,rgba(32,20,96,.7) 0%,transparent 35%)!important}
+@media(max-width:760px){.hbg::after{background:linear-gradient(180deg,rgba(32,20,96,.35) 0%,transparent 22%,transparent 40%,rgba(32,20,96,.15) 52%,rgba(32,20,96,.4) 64%,rgba(32,20,96,.7) 78%,rgba(32,20,96,.9) 90%,var(--navy) 100%)!important}}
 </style>
 </head>
 <body>
