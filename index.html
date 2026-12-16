@@ -477,7 +477,7 @@ footer p{margin:.2em 0;opacity:.9}
           <div class="ibio">Burgers veganas 🌱 (y de las otras) 🍔<br>En la mesa no se divide a nadie ∞<br>Edición especial cada temporada ✨<br>📍 Monelos 57 · en @picnic_bar_ · Pide ⬇️<br><span class="ilk">ohmyfood.online</span></div>
           <div class="ibt"><span class="isg">Seguir</span><span>Mensaje</span><span>Pedir comida</span></div>
           <div class="ihl"><img src="img/ig-destacadas.jpg" alt=""></div>
-          <div class="igr"><img src="img/crispy-chicken.jpg" alt="" loading="lazy"><span class="">Pedir una burger es como decir te quiero</span><img src="img/cuatro-quesos.jpg" alt="" loading="lazy"><span class="y">Jod** está buenísima!</span><img src="img/cheese-burger.jpg" alt="" loading="lazy"><span class="n">La mejor jalufa directamente a tu keli</span><img src="img/calamares-vegano.jpg" alt="" loading="lazy"><span class="">La Coruña se tiñe de rosa</span><img src="img/pedido.jpg" alt="" loading="lazy"></div>
+          <div class="igr"><img src="img/crispy-chicken.jpg" alt="" loading="lazy"><span class="">Pedir una burger es como decir te quiero</span><img src="img/cuatro-quesos.jpg" alt="" loading="lazy"><span class="y">Jod** está buenísima!</span><img src="img/costilla-vegana.jpg" alt="" loading="lazy"><span class="n">La mejor jalufa directamente a tu keli</span><img src="img/calamares-vegano.jpg" alt="" loading="lazy"><span class="">La Coruña se tiñe de rosa</span><img src="img/pedido.jpg" alt="" loading="lazy"></div>
         </div></div>
       </a>
       <div class="fx" id="fx" aria-hidden="true"></div>
@@ -518,7 +518,7 @@ footer p{margin:.2em 0;opacity:.9}
 </footer>
 <nav class="dock" aria-label="Navegación móvil"><a href="#carta"><i>☰</i>Carta</a><a href="#veganas"><i>∞</i>Veganas</a><a class="go" href="https://pedidos.ohmyfood.online"><i>+</i>Pedir</a><a href="#instagram"><i>◎</i>Insta</a></nav>
 <script>{
-const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Cheese Burger", "En versión vegana y de carne, en pan brioche.", "v c", "cheese-burger"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
+const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Costilla ahumada vegana", "Salsa barbacoa y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
 const box=document.getElementById('prods');
 const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.jpg" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.png" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y croquetas.</p><b>Ver la carta +</b></div></a>`};
 render('all');
@@ -538,7 +538,7 @@ const fx=document.getElementById('fx');
 if(fx&&!RM){setInterval(()=>{const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(55+Math.random()*35)+'%';h.style.setProperty('--dx',(Math.random()*60-30)+'px');fx.appendChild(h);setTimeout(()=>h.remove(),2700)},900);}
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target,n=+el.dataset.n;cio.unobserve(el);if(RM){el.textContent=n;return}const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1400);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
 document.querySelectorAll('.cnt').forEach(e=>cio.observe(e));
-const NT=["Prueba la Cheese Burger, vegana o de carne","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
+const NT=["Prueba la costilla ahumada vegana","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
 const shownt=()=>{nt.querySelector('span').textContent=NT[ni++%NT.length];nt.classList.add('on');setTimeout(()=>nt.classList.remove('on'),4200)};
 setTimeout(()=>{shownt();setInterval(shownt,11000)},3000);
 const ld=document.getElementById('ld');if(RM)ld.classList.add('off');else setTimeout(()=>ld.classList.add('off'),900);
