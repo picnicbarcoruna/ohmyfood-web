@@ -304,7 +304,7 @@ section>.w{position:relative}
 .sym img{width:100%;max-width:380px;filter:drop-shadow(0 20px 30px #20146040);animation:symf 5s ease-in-out infinite}
 @media(max-width:760px){.sym .w{grid-template-columns:1fr}.sym img{max-width:220px}.inf{width:72px!important}}
 @media(prefers-reduced-motion:reduce){.sym img,.inf{animation:none!important}}
-.cur{display:none}
+.cur{display:none!important}
 @media(pointer:fine){.cur{display:block;position:fixed;left:0;top:0;z-index:70;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--coral);border-radius:50%;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:normal}
 .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#F9527B26}
 .cur::after{content:"∞";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:var(--coral);font-size:15px}}
@@ -398,7 +398,6 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 </head>
 <body>
 <div class="ld" aria-hidden="true"><img src="img/simbolo.webp" alt="" width="200" height="140"></div>
-<div class="cur" id="cur" aria-hidden="true"></div>
 <a class="top" id="top" href="#inicio" aria-label="Volver arriba">↑</a>
 <div class="prog" id="prog"></div>
 <div class="nt" id="nt" aria-live="polite"><i></i><span></span></div>
@@ -600,8 +599,7 @@ setTimeout(()=>{shownt();setInterval(shownt,22000)},9000);
 const tp=document.getElementById('top');addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>600),{passive:true});
 const CC=['#FA8CDB','#F9527B','#FCE200','#fff'];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="pedidos.ohmyfood.online"],.appbtn');if(!a||RM)return;for(let i=0;i<28;i++){const c=document.createElement('i');c.className='cf';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.style.background=CC[i%4];const ang=Math.random()*Math.PI*2,d=60+Math.random()*120;c.style.setProperty('--x',Math.cos(ang)*d+'px');c.style.setProperty('--y',Math.sin(ang)*d-40+'px');c.style.setProperty('--r',Math.random()*720+'deg');document.body.appendChild(c);setTimeout(()=>c.remove(),1200)}});
-const cur=document.getElementById('cur');
-if(matchMedia('(pointer:fine)').matches&&!RM){let cx=0,cy=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button,summary'))});const lp=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)};lp()}else cur.remove();
+
 const SC='ABCDEFGHIJKLMNOPQRSTUVWXYZ#∞*!?';
 const scr=el=>{const f=el.textContent;let k=0;const iv=setInterval(()=>{el.textContent=[...f].map((c,i)=>i<k||c==' '?c:SC[Math.random()*SC.length|0]).join('');k+=Math.max(1,f.length/18);if(k>=f.length){el.textContent=f;clearInterval(iv)}},35)};
 if(!RM){const sio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){sio.unobserve(x.target);scr(x.target)}}),{threshold:.6});}
