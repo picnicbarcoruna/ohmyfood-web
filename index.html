@@ -406,6 +406,18 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .hero::before{display:none!important}
 .hbg::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(32,20,96,.85) 12%,rgba(32,20,96,.55) 26%,rgba(32,20,96,.25) 42%,rgba(32,20,96,.08) 58%,transparent 72%),linear-gradient(0deg,rgba(32,20,96,.7) 0%,transparent 35%)!important}
 @media(max-width:760px){.hbg::after{background:linear-gradient(180deg,rgba(32,20,96,.35) 0%,transparent 22%,transparent 40%,rgba(32,20,96,.15) 52%,rgba(32,20,96,.4) 64%,rgba(32,20,96,.7) 78%,rgba(32,20,96,.9) 90%,var(--navy) 100%)!important}}
+/* portada en rosa (Laura) */
+@media(max-width:760px){section>.w{position:relative}.stk{position:absolute!important;display:block!important;top:-54px!important;right:8px!important;width:84px!important;margin:0!important;z-index:3}.veg .stk,.solo .stk{display:none!important}.stk~h2{padding-right:64px}}
+.pedir{background:#FDEAF7!important}
+.hero{background:var(--pink)!important;color:var(--navy)!important}
+.hero p{opacity:1}
+.hero h1{color:var(--navy)}
+.hero h1 span{background:linear-gradient(90deg,var(--coral),#c2185b)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero .chip,.hero .live{background:#ffffff59!important;border-color:#2014604d!important;color:var(--navy)}
+.hero .type{color:var(--navy)!important}
+.hero .btn.alt{color:var(--navy)}
+.hbg::after{background:linear-gradient(90deg,#FA8CDB 0%,rgba(250,140,219,.85) 12%,rgba(250,140,219,.55) 26%,rgba(250,140,219,.25) 42%,rgba(250,140,219,.08) 58%,transparent 72%),linear-gradient(0deg,rgba(250,140,219,.6) 0%,transparent 30%)!important}
+@media(max-width:760px){.hbg::after{background:linear-gradient(180deg,transparent 0%,transparent 40%,rgba(250,140,219,.15) 52%,rgba(250,140,219,.4) 64%,rgba(250,140,219,.7) 78%,rgba(250,140,219,.9) 90%,#FA8CDB 100%)!important}}
 </style>
 </head>
 <body>
@@ -587,7 +599,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 <script>{
 const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Burger de costilla ahumada vegana", "Salsa barbacoa y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
 const box=document.getElementById('prods');
-const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.webp" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.webp" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y croquetas.</p><b>Ver la carta +</b></div></a>`};
+const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.webp" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.webp" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y postres.</p><b>Ver la carta +</b></div></a>`};
 render('all');
 const hs=[...document.querySelectorAll('.hero figure .rot')];let hi=0;
 if(hs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{hs[hi].classList.remove('show');hi=(hi+1)%hs.length;hs[hi].classList.add('show')},3200);
