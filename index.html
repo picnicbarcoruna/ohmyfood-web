@@ -426,11 +426,17 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero h1 span,.hero .w>div>h1{animation:none!important}}
 @media(min-width:761px){.hbg img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 20%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 20%,#000 50%)}.hbg::after{background:linear-gradient(0deg,rgba(250,140,219,.6) 0%,transparent 30%)!important}.hbub{right:6%}}
 /* más empuje al pedido a domicilio */
-.btn.big{font-size:19px;padding:18px 30px;box-shadow:0 12px 30px #F9527B66}
+.btn.big{font-size:21px;padding:20px 34px;background:var(--navy)!important;color:#fff!important;border:3px solid var(--yel)!important;box-shadow:0 0 0 6px #FCE20055,0 16px 34px #20146066;animation:bigp 1.8s ease-in-out infinite!important}
+.btn.big::before{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid var(--yel);animation:ring 1.8s ease-out infinite;pointer-events:none}
+@keyframes bigp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.btn.big{overflow:visible!important}.btn.big::after{display:none}
+@media(max-width:760px){.hero .ctas .btn.big{width:100%;justify-content:center;text-align:center;font-size:22px}}
+@media(prefers-reduced-motion:reduce){.btn.big,.btn.big::before{animation:none!important}}
 .cta-band{background:var(--coral);color:#fff}
 .cta-band .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:26px}
 .cta-band p{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900}
-.fab-order{position:fixed;right:24px;bottom:24px;z-index:30;background:var(--coral);color:#fff;font-weight:900;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 34px #20146055;transform:translateY(120px);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.fab-order{position:fixed;right:24px;bottom:24px;z-index:30;background:var(--navy);color:#fff;border:3px solid var(--yel);font-size:18px;font-weight:900;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 34px #20146055;transform:translateY(120px);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .fab-order.on{transform:none;opacity:1}
 .fab-order:hover{transform:scale(1.06)}
 @media(max-width:760px){.fab-order{display:none}.cta-band .w{flex-direction:column;align-items:flex-start}}
