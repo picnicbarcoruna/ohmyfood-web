@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/favicon.png">
 <link rel="canonical" href="https://ohmyfood.online/">
-<meta property="og:title" content="Oh My Food · Hamburguesas diferentes y veganas en A Coruña">
+<meta property="og:title" content="Oh My Food · Burgers en A Coruña a domicilio, también burgers veganas">
 <meta property="og:description" content="Different &amp; vegan burgers: burgers en versión vegana y de carne. Pide a domicilio por web, app o Glovo. Av. Monelos 57, A Coruña.">
 <meta property="og:image" content="https://ohmyfood.online/img/og-burger.jpg">
 <meta property="og:type" content="website">
-<title>Oh My Food · Hamburguesas diferentes y veganas en A Coruña</title>
-<meta name="description" content="Hamburguesas diferentes en A Coruña, en versión vegana y de carne: California Smash, nuggets de no pollo, croquetas y snacks. Pide a domicilio por web, app o Glovo. Av. Monelos 57.">
+<title>Oh My Food · Burgers en A Coruña a domicilio, también burgers veganas</title>
+<meta name="description" content="Burgers y hamburguesas en A Coruña a domicilio: burgers veganas y de carne, California Smash, nuggets de no pollo y croquetas. Pide en la web, la app o Glovo. Av. Monelos 57.">
 <link rel="preload" as="image" href="img/hero-crispy-1100.webp" imagesrcset="img/hero-crispy-640.webp 640w, img/hero-crispy-1100.webp 1100w" imagesizes="(max-width:760px) 100vw, 60vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Oh My Food","url":"https://ohmyfood.online","servesCuisine":["Hamburguesas","Vegana"],"address":{"@type":"PostalAddress","streetAddress":"Av. de Monelos 57, bajo","addressLocality":"A Coruña","postalCode":"15009","addressCountry":"ES"},"telephone":"+34981281002","email":"info@ohmyfood.online","hasMenu":"https://pedidos.ohmyfood.online","acceptsReservations":false,"sameAs":["https://www.instagram.com/ohmyfood.online/"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Oh My Food","url":"https://ohmyfood.online","servesCuisine":["Hamburguesas","Burgers","Hamburguesas veganas","Comida a domicilio"],"address":{"@type":"PostalAddress","streetAddress":"Av. de Monelos 57, bajo","addressLocality":"A Coruña","postalCode":"15009","addressCountry":"ES"},"telephone":"+34981281002","email":"info@ohmyfood.online","hasMenu":"https://pedidos.ohmyfood.online","acceptsReservations":false,"sameAs":["https://www.instagram.com/ohmyfood.online/"]}
 </script>
 <style>
 :root{color-scheme:light dark;--navy:#201460;--pink:#FA8CDB;--coral:#F9527B;--yel:#FCE200;--bg:light-dark(#fff,#140c3f);--ink:light-dark(#201460,#fff);--soft:light-dark(#fdeaf7,#2a1c72)}
@@ -425,7 +425,18 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 @keyframes shine{0%{background-position:100% 0}70%,100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero h1 span,.hero .w>div>h1{animation:none!important}}
 @media(min-width:761px){.hbg img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 20%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 20%,#000 50%)}.hbg::after{background:linear-gradient(0deg,rgba(250,140,219,.6) 0%,transparent 30%)!important}.hbub{right:6%}}
+/* más empuje al pedido a domicilio */
+.btn.big{font-size:19px;padding:18px 30px;box-shadow:0 12px 30px #F9527B66}
+.cta-band{background:var(--coral);color:#fff}
+.cta-band .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:26px}
+.cta-band p{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900}
+.fab-order{position:fixed;right:24px;bottom:24px;z-index:30;background:var(--coral);color:#fff;font-weight:900;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 34px #20146055;transform:translateY(120px);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.fab-order.on{transform:none;opacity:1}
+.fab-order:hover{transform:scale(1.06)}
+@media(max-width:760px){.fab-order{display:none}.cta-band .w{flex-direction:column;align-items:flex-start}}
+@media(min-width:761px){.top{bottom:96px!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tenéis hamburguesas veganas en A Coruña?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, tenemos burgers veganas, como la Cheese Burger vegana o la California Smash vegana, y también snacks veganos como los nuggets de no pollo."}}, {"@type": "Question", "name": "¿Sois un restaurante 100% vegano?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lo vegano va primero, pero también hacemos burgers de carne para que todo el grupo pida del mismo sitio."}}, {"@type": "Question", "name": "¿Hacéis burgers a domicilio en A Coruña?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, te llevamos tus burgers a casa en A Coruña. Pide en nuestra web (la opción más rápida), en la app para iPhone o en Glovo. También puedes recoger en Av. Monelos 57."}}, {"@type": "Question", "name": "¿Dónde estáis?", "acceptedAnswer": {"@type": "Answer", "text": "En la Av. de Monelos 57, bajo, al lado de Picnic. Puedes pedir en la web y pasar a recogerlo."}}, {"@type": "Question", "name": "¿Qué son las Temporadas?", "acceptedAnswer": {"@type": "Answer", "text": "Ediciones especiales de burgers inspiradas en dibujos animados. Las novedades las anunciamos en Instagram."}}]}</script>
 </head>
 <body>
 <div class="ld" aria-hidden="true"><img src="img/simbolo.webp" alt="" width="200" height="140"></div>
@@ -448,12 +459,12 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
   <div class="hbg"><img src="img/hero-crispy-1100.webp" srcset="img/hero-crispy-640.webp 640w, img/hero-crispy-1100.webp 1100w" sizes="(max-width:760px) 100vw, 60vw" alt="Crispy Chicken con bacon y pepinillos en pan brioche" width="1100" height="1183" fetchpriority="high" decoding="async"><span class="hbub">Pedir una burger es<br>como decir te quiero</span></div>
   <div class="w">
     <div>
-      <div class="chips"><span class="live"><i></i>Pide online</span><span class="chip">Web · App · Glovo</span><span class="chip">Monelos 57 · A Coruña</span><span class="chip">Desde 2022</span></div>
+      <div class="chips"><span class="live"><i></i>Pide a domicilio</span><span class="chip">Web · App · Glovo</span><span class="chip">Monelos 57 · A Coruña</span><span class="chip">Desde 2022</span></div>
       <h1>Different <span>&amp; vegan</span> burgers en A Coruña</h1>
       <p>Burgers diferentes, en versión vegana y de carne, como nuestras California Smash estilo americano. Y para acompañar, nuggets de no pollo, croquetas y snacks. Recién hechas en Monelos y en tu casa en un rato.</p>
       <p class="type" id="type" aria-live="off">La Coruña se tiñe de rosa</p>
       <div class="ctas">
-        <a class="btn" href="https://pedidos.ohmyfood.online">Pide a domicilio</a>
+        <a class="btn big" href="https://pedidos.ohmyfood.online">🛵 Pide a domicilio</a>
         <a class="appbtn light" href="https://apps.apple.com/es/app/ohmhyfood/id6741808696" aria-label="Descárgate la app de Oh My Food en App Store"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Descárgate la app en</small>App Store</span></a>
         <a class="btn alt" href="#carta">Ver la carta</a>
       </div>
@@ -489,6 +500,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
   </div>
 </section>
 
+<div class="cta-band"><div class="w"><p><b>¿Antojo?</b> Te la llevamos a casa.</p><a class="btn y" href="https://pedidos.ohmyfood.online">🛵 Pide a domicilio</a></div></div>
 <section class="sym" id="simbolo">
   <div class="w">
     <img src="img/simbolo.webp" alt="Símbolo de Oh My Food: bocadillo azul con un infinito amarillo">
@@ -586,7 +598,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Tenéis hamburguesas veganas en A Coruña?</summary><p>Sí, tenemos burgers veganas, como la Cheese Burger vegana o la California Smash vegana, y también snacks veganos como los nuggets de no pollo.</p></details>
     <details><summary>¿Sois un restaurante 100% vegano?</summary><p>No. Lo vegano va primero, pero también hacemos burgers de carne para que todo el grupo pida del mismo sitio.</p></details>
-    <details><summary>¿Hacéis entrega a domicilio?</summary><p>Sí, en A Coruña. Pide en nuestra web (la opción más rápida) o en Glovo.</p></details>
+    <details><summary>¿Hacéis burgers a domicilio en A Coruña?</summary><p>Sí, te llevamos tus burgers a casa en A Coruña. Pide en nuestra web (la opción más rápida), en la app para iPhone o en Glovo. También puedes recoger en Av. Monelos 57.</p></details>
     <details><summary>¿Dónde estáis?</summary><p>En la Av. de Monelos 57, bajo, al lado de Picnic. Puedes pedir en la web y pasar a recogerlo.</p></details>
     <details><summary>¿Qué son las Temporadas?</summary><p>Ediciones especiales de burgers inspiradas en dibujos animados. Las novedades las anunciamos en Instagram.</p></details>
   </div>
@@ -655,6 +667,9 @@ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.
 el.addEventListener('pointermove',e=>{if(!el.classList.contains('drag'))return;dx=e.clientX-sx;dy=e.clientY-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate(-4deg) scale(1.08)'});
 el.addEventListener('pointerup',()=>{el.classList.remove('drag');el.style.transform='translate('+dx+'px,'+dy+'px) rotate(3deg)'});el.draggable=false});
 })();
+
+(()=>{const f=document.getElementById('fab'),h=document.querySelector('.hero');if(!f||!h)return;const on=()=>f.classList.toggle('on',scrollY>h.offsetHeight*.8);addEventListener('scroll',on,{passive:true});on()})();
 </script>
+<a class="fab-order" id="fab" href="https://pedidos.ohmyfood.online" aria-label="Pide a domicilio">🛵 Pide a domicilio</a>
 </body>
 </html>
