@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <title>Oh My Food · Hamburguesas diferentes y veganas en A Coruña</title>
 <meta name="description" content="Hamburguesas diferentes en A Coruña, en versión vegana y de carne: California Smash, nuggets de no pollo, croquetas y snacks. Pide a domicilio por web, app o Glovo. Av. Monelos 57.">
+<link rel="preload" as="image" href="img/hero-crispy-1100.webp" imagesrcset="img/hero-crispy-640.webp 640w, img/hero-crispy-1100.webp 1100w" imagesizes="(max-width:760px) 100vw, 60vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -343,18 +344,46 @@ footer img{width:180px}
 footer p{margin:.2em 0;opacity:.9}
 .legal{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:18px;font-size:14px;opacity:.75}
 .proto{background:var(--yel);color:var(--navy);font-size:14px;text-align:center;padding:8px 16px;font-weight:600}
+
+/* === v3: portada a sangre, sin giro; animaciones solo transform/opacity === */
+.hero{animation:none!important;background:var(--navy)!important;min-height:min(88vh,860px);display:flex;align-items:center}
+.hero .w{grid-template-columns:minmax(0,620px)!important;width:100%}
+.hbg{position:absolute;top:0;bottom:0;right:0;left:38%;z-index:0;overflow:hidden}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:kb 12s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,#201460cc 18%,#20146033 45%,transparent 70%),linear-gradient(0deg,#201460aa,transparent 30%)}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.hbub{position:absolute;z-index:2;right:6%;bottom:12%;background:var(--yel);color:var(--navy);font-weight:900;font-size:20px;line-height:1.15;padding:14px 20px;border-radius:20px 20px 20px 4px;transform:rotate(-4deg);box-shadow:0 12px 30px #0006;animation:bubIn .7s 1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bubIn{from{opacity:0;transform:rotate(-4deg) scale(.4)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+.hero .w>div>*{animation:hin .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .w>div>*:nth-child(2){animation-delay:.08s}.hero .w>div>*:nth-child(3){animation-delay:.16s}.hero .w>div>*:nth-child(4){animation-delay:.24s}.hero .w>div>*:nth-child(5){animation-delay:.32s}
+@keyframes hin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-20deg) translateX(0);transition:transform .7s}
+.btn:hover::after{transform:skewX(-20deg) translateX(420%)}
+.btn:active,.appbtn:active,.prod:active{transform:scale(.96)!important}
+@media(max-width:760px){
+ .hero{min-height:0;display:block}
+ .hbg{left:0;bottom:auto;height:min(52vh,460px)}
+ .hbg::after{background:linear-gradient(180deg,#20146055 0%,transparent 30%,transparent 55%,var(--navy) 100%)}
+ .hbub{font-size:15px;right:4%;bottom:auto;top:6%;padding:10px 14px}
+ .hero .w{padding-top:calc(min(52vh,460px) - 20px)!important}
+}
+/* scroll reveals variados, sin blur */
+.rv{filter:none!important;opacity:0;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)!important}
+.rv.a{transform:translateY(36px)}.rv.b{transform:translateX(-40px)}.rv.c{transform:scale(.9)}.rv.d{transform:translateX(40px) rotate(2deg)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hbg img,.hbub,.hero .w>div>*{animation:none}.rv{opacity:1;transform:none!important;transition:none!important}.btn::after{display:none}}
 </style>
 </head>
 <body>
 <div class="cur" id="cur" aria-hidden="true"></div>
-<div class="ld" id="ld" aria-hidden="true"><img src="img/simbolo.png" alt=""></div>
 <a class="top" id="top" href="#inicio" aria-label="Volver arriba">↑</a>
 <div class="prog" id="prog"></div>
 <div class="nt" id="nt" aria-live="polite"><i></i><span></span></div>
 
 <header>
   <div class="w">
-    <a href="#inicio" aria-label="Oh My Food, inicio"><img src="img/logo.png" alt="Oh My Food" width="96" height="42"></a>
+    <a href="#inicio" aria-label="Oh My Food, inicio"><img src="img/logo.webp" alt="Oh My Food" width="96" height="42"></a>
     <nav aria-label="Secciones">
       <a href="#carta">Carta</a><a href="#veganas">Veganas</a><a href="#temporada">Temporada</a><a href="#picnic">Quiénes somos</a><a href="#prensa">Prensa</a><a href="#faq">Preguntas</a><a href="#instagram">Instagram</a>
     </nav>
@@ -364,6 +393,7 @@ footer p{margin:.2em 0;opacity:.9}
 
 <main id="inicio">
 <section class="hero" style="padding:0">
+  <div class="hbg"><img src="img/hero-crispy-1100.webp" srcset="img/hero-crispy-640.webp 640w, img/hero-crispy-1100.webp 1100w" sizes="(max-width:760px) 100vw, 60vw" alt="Crispy Chicken con bacon y pepinillos en pan brioche" width="1100" height="1183" fetchpriority="high" decoding="async"><span class="hbub">Pedir una burger es<br>como decir te quiero</span></div>
   <div class="w">
     <div>
       <div class="chips"><span class="live"><i></i>Pide online</span><span class="chip">Web · App · Glovo</span><span class="chip">Monelos 57 · A Coruña</span><span class="chip">Desde 2020</span></div>
@@ -376,17 +406,14 @@ footer p{margin:.2em 0;opacity:.9}
         <a class="btn alt" href="#carta">Ver la carta</a>
       </div>
     </div>
-    <figure>
-      <div class="bstage"><span class="glow"></span><span class="ring"></span><picture><source srcset="img/burger-hero.webp" type="image/webp"><img class="bspin" src="img/burger-hero.png" alt="Crispy Chicken con bacon y pepinillos en pan brioche" width="600" height="445" fetchpriority="high"></picture><span class="shadow"></span></div><img class="inf" src="img/simbolo.png" alt="" aria-hidden="true">
-      <div class="bubble">Pedir una burger es<br>como decir te quiero</div>
-    </figure>
+    
   </div>
 </section>
 
 
 <section id="carta">
   <div class="w">
-    <img class="stk s2" src="img/peg-vaca.png" alt="Pegatina: Esta preciosidad te da las gracias por pedir la vegana" loading="lazy">
+    <img class="stk s2" src="img/peg-vaca.webp" alt="Pegatina: Esta preciosidad te da las gracias por pedir la vegana" loading="lazy">
     <h2>Te vas a querer comer una bien grande</h2>
     <p class="lead">Veganos, flexis y carnívoros en el mismo pedido. Todas las burgers van en pan brioche.</p>
         <div class="prods" id="prods"></div>
@@ -395,7 +422,7 @@ footer p{margin:.2em 0;opacity:.9}
 
 <section class="veg solo" id="veganas">
   <div class="w">
-    <img class="stk s1" src="img/peg-mesa.png" alt="Pegatina: En esta mesa no se divide a nadie" loading="lazy">
+    <img class="stk s1" src="img/peg-mesa.webp" alt="Pegatina: En esta mesa no se divide a nadie" loading="lazy">
     <div>
       <h2>Hamburguesas veganas en A Coruña, sin renunciar a nada</h2>
       <p class="lead">Llevamos años haciendo burgers veganas que se piden por lo buenas que están, no por ser veganas.</p>
@@ -412,7 +439,7 @@ footer p{margin:.2em 0;opacity:.9}
 
 <section class="sym" id="simbolo">
   <div class="w">
-    <img src="img/simbolo.png" alt="Símbolo de Oh My Food: bocadillo azul con un infinito amarillo">
+    <img src="img/simbolo.webp" alt="Símbolo de Oh My Food: bocadillo azul con un infinito amarillo">
     <div><h2>Si ves este ∞, es Oh My Food</h2><p class="lead">Nuestro símbolo es un bocadillo con un infinito dentro. Significa que en la mesa no se divide a nadie: veganos y carnívoros, juntos y sin límite. Búscalo en las cajas, las bolsas y las pegatinas.</p></div>
   </div>
 </section>
@@ -429,7 +456,7 @@ footer p{margin:.2em 0;opacity:.9}
 
 <section class="pedir" id="pedir">
   <div class="w">
-    <img class="stk s3" src="img/peg-vegano.png" alt="Pegatina: Oh My Food, ¿esto es vegano? ¡Sí! Y está buenísima" loading="lazy">
+    <img class="stk s3" src="img/peg-vegano.webp" alt="Pegatina: Oh My Food, ¿esto es vegano? ¡Sí! Y está buenísima" loading="lazy">
     <h2>La mejor jalufa directamente a tu keli</h2>
     <p class="lead">Pedir en nuestra web es lo más rápido y lo que más nos ayuda: sin comisiones de plataforma.</p>
     <div class="ways">
@@ -452,7 +479,7 @@ footer p{margin:.2em 0;opacity:.9}
         <div><b>Instagram</b><a href="https://www.instagram.com/ohmyfood.online/">@ohmyfood.online</a></div>
       </div>
     </div>
-    <img src="img/pedido.jpg" alt="Pedido de Oh My Food con burger, patatas gajo, caja rosa y pegatinas de la marca" loading="lazy">
+    <img src="img/pedido.webp" alt="Pedido de Oh My Food con burger, patatas gajo, caja rosa y pegatinas de la marca" loading="lazy">
   </div>
 </section>
 
@@ -472,12 +499,12 @@ footer p{margin:.2em 0;opacity:.9}
         <span class="notch"></span>
         <div class="scr"><div class="feed">
           <div class="ib"><b>ohmyfood.online</b></div>
-          <div class="ih"><span class="iav"><img src="img/logo.png" alt=""></span>
+          <div class="ih"><span class="iav"><img src="img/logo.webp" alt=""></span>
             <div class="ist"><div><b>Oh my food!</b>Hamburguesería · A Coruña</div></div></div>
           <div class="ibio">Burgers veganas 🌱 (y de las otras) 🍔<br>En la mesa no se divide a nadie ∞<br>Edición especial cada temporada ✨<br>📍 Monelos 57 · en @picnic_bar_ · Pide ⬇️<br><span class="ilk">ohmyfood.online</span></div>
           <div class="ibt"><span class="isg">Seguir</span><span>Mensaje</span><span>Pedir comida</span></div>
-          <div class="ihl"><img src="img/ig-destacadas.jpg" alt=""></div>
-          <div class="igr"><img src="img/crispy-chicken.jpg" alt="" loading="lazy"><span class="">Pedir una burger es como decir te quiero</span><img src="img/cuatro-quesos.jpg" alt="" loading="lazy"><span class="y">Jod** está buenísima!</span><img src="img/costilla-vegana.jpg" alt="" loading="lazy"><span class="n">La mejor jalufa directamente a tu keli</span><img src="img/calamares-vegano.jpg" alt="" loading="lazy"><span class="">La Coruña se tiñe de rosa</span><img src="img/pedido.jpg" alt="" loading="lazy"></div>
+          <div class="ihl"><img src="img/ig-destacadas.webp" alt=""></div>
+          <div class="igr"><img src="img/crispy-chicken.webp" alt="" loading="lazy"><span class="">Pedir una burger es como decir te quiero</span><img src="img/cuatro-quesos.webp" alt="" loading="lazy"><span class="y">Jod** está buenísima!</span><img src="img/costilla-vegana.webp" alt="" loading="lazy"><span class="n">La mejor jalufa directamente a tu keli</span><img src="img/calamares-vegano.webp" alt="" loading="lazy"><span class="">La Coruña se tiñe de rosa</span><img src="img/pedido.webp" alt="" loading="lazy"></div>
         </div></div>
       </a>
       <div class="fx" id="fx" aria-hidden="true"></div>
@@ -509,7 +536,7 @@ footer p{margin:.2em 0;opacity:.9}
 
 <footer>
   <div class="w">
-    <div><img src="img/logo.png" alt="Oh My Food" width="180" height="79"><p style="margin-top:14px">Different &amp; vegan burgers</p></div>
+    <div><img src="img/logo.webp" alt="Oh My Food" width="180" height="79"><p style="margin-top:14px">Different &amp; vegan burgers</p></div>
     <div><p><b>Visítanos</b></p><p>Av. de Monelos 57, bajo</p><p>15009 A Coruña</p></div>
     <div><p><b>Pide</b></p><p><a href="https://pedidos.ohmyfood.online">pedidos.ohmyfood.online</a></p><p><a href="https://glovoapp.com/es/es/a-coruna/stores/oh-my-food-a-coruna">Glovo</a></p></div>
     <div><p><b>Contacto</b></p><p>981 28 10 02</p><p>info@ohmyfood.online</p><p><a href="https://www.instagram.com/ohmyfood.online/">Instagram</a></p></div>
@@ -520,7 +547,7 @@ footer p{margin:.2em 0;opacity:.9}
 <script>{
 const P=[["4 Quesos", "200 g de ternera, cuatro quesos y bacon, en pan brioche.", "c", "cuatro-quesos"], ["Costilla ahumada vegana", "Salsa barbacoa y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
 const box=document.getElementById('prods');
-const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.jpg" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.png" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y croquetas.</p><b>Ver la carta +</b></div></a>`};
+const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.webp" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="prod more" href="https://pedidos.ohmyfood.online"><div class="mtile"><img src="img/simbolo.webp" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong></div><div class="pi"><h3>Carta completa</h3><p>Todas las burgers, snacks y croquetas.</p><b>Ver la carta +</b></div></a>`};
 render('all');
 const hs=[...document.querySelectorAll('.hero figure .rot')];let hi=0;
 if(hs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{hs[hi].classList.remove('show');hi=(hi+1)%hs.length;hs[hi].classList.add('show')},3200);
@@ -540,8 +567,8 @@ const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)retur
 document.querySelectorAll('.cnt').forEach(e=>cio.observe(e));
 const NT=["Prueba la costilla ahumada vegana","Descárgate la app en App Store","Síguenos en Instagram: @ohmyfood.online","Pide por web, app o Glovo"];const nt=document.getElementById('nt');let ni=0;
 const shownt=()=>{nt.querySelector('span').textContent=NT[ni++%NT.length];nt.classList.add('on');setTimeout(()=>nt.classList.remove('on'),4200)};
-setTimeout(()=>{shownt();setInterval(shownt,11000)},3000);
-const ld=document.getElementById('ld');if(RM)ld.classList.add('off');else setTimeout(()=>ld.classList.add('off'),900);
+setTimeout(()=>{shownt();setInterval(shownt,14000)},9000);
+
 const tp=document.getElementById('top');addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>600),{passive:true});
 const CC=['#FA8CDB','#F9527B','#FCE200','#fff'];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="pedidos.ohmyfood.online"],.appbtn');if(!a||RM)return;for(let i=0;i<28;i++){const c=document.createElement('i');c.className='cf';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.style.background=CC[i%4];const ang=Math.random()*Math.PI*2,d=60+Math.random()*120;c.style.setProperty('--x',Math.cos(ang)*d+'px');c.style.setProperty('--y',Math.sin(ang)*d-40+'px');c.style.setProperty('--r',Math.random()*720+'deg');document.body.appendChild(c);setTimeout(()=>c.remove(),1200)}});
@@ -551,7 +578,7 @@ const SC='ABCDEFGHIJKLMNOPQRSTUVWXYZ#∞*!?';
 const scr=el=>{const f=el.textContent;let k=0;const iv=setInterval(()=>{el.textContent=[...f].map((c,i)=>i<k||c==' '?c:SC[Math.random()*SC.length|0]).join('');k+=Math.max(1,f.length/18);if(k>=f.length){el.textContent=f;clearInterval(iv)}},35)};
 if(!RM){const sio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){sio.unobserve(x.target);scr(x.target)}}),{threshold:.6});}
 const els=document.querySelectorAll('section h2,.lead,.cat,.way,.veg img,.temp img,.picnic img,.ig .grid a,details');
-els.forEach(e=>e.classList.add('rv'));
+els.forEach((e,i)=>e.classList.add('rv',e.matches('h2')?'b':e.matches('.lead')?'a':e.matches('img')?'c':['a','d','c'][i%3]));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('on'));
 }</script>
 </body>
