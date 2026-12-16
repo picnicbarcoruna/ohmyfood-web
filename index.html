@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ohmyfood.online/">
 <meta property="og:title" content="Oh My Food · Hamburguesas veganas en A Coruña">
 <meta property="og:description" content="Different &amp; vegan burgers. Pide a domicilio por web, app o Glovo. Av. Monelos 57, A Coruña.">
-<meta property="og:image" content="https://ohmyfood.online/img/cajas.jpg">
+<meta property="og:image" content="https://ohmyfood.online/img/og-burger.jpg">
 <meta property="og:type" content="website">
 <title>Oh My Food · Hamburguesas veganas en A Coruña</title>
 <meta name="description" content="Hamburguesas veganas y diferentes en A Coruña: burgers veganas y de carne, nuggets de no pollo, croquetas y snacks. Pide a domicilio por web, app o Glovo. Av. Monelos 57.">
@@ -322,7 +322,17 @@ section>.w{position:relative}
 @keyframes shd{50%{transform:scaleX(.8);opacity:.6}}
 .hero figure .bubble{z-index:3}
 @media(max-width:760px){.hero figure{order:-1;margin-top:-8px}.bstage{aspect-ratio:16/10;max-height:30vh;margin:auto}.bstage picture{width:62%}.hero .w{gap:14px}}
-@media(prefers-reduced-motion:reduce){.bspin,.glow,.ring,.shadow{animation:none}}
+.hero figure .bspin{aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;max-height:none!important;box-shadow:none}
+.hero figure .inf{aspect-ratio:auto!important;object-fit:contain!important;max-height:none!important}
+.prods{max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}
+.more{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px;border-radius:24px;background:linear-gradient(140deg,var(--pink),var(--coral));color:var(--navy);text-decoration:none;box-shadow:0 10px 30px #2014601a;transition:transform .25s}
+.more:hover{transform:translateY(-6px) rotate(-1deg)}
+.more img{width:96px;animation:symf 4s ease-in-out infinite}
+.more strong{font-size:32px;line-height:1.05;font-weight:900}
+.more span{align-self:flex-start;background:var(--navy);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px}
+@media(max-width:900px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))!important}.more{grid-column:1/-1}}
+@media(max-width:560px){.prods{grid-template-columns:1fr!important}.more strong{font-size:26px}.more img{width:72px}}
+@media(prefers-reduced-motion:reduce){.bspin,.glow,.ring,.shadow,.more img{animation:none}}
 .faq{background-color:var(--soft)}
 details{background:var(--bg);border-radius:18px;padding:0 22px;margin-top:12px}
 summary{cursor:pointer;font-weight:800;font-size:19px;min-height:60px;display:flex;align-items:center}
@@ -381,7 +391,6 @@ footer p{margin:.2em 0;opacity:.9}
     <h2>Te vas a querer comer una bien grande</h2>
     <p class="lead">Veganos, flexis y carnívoros en el mismo pedido. Todas las burgers van en pan brioche.</p>
         <div class="prods" id="prods"></div>
-    <p style="margin-top:28px"><a class="btn" href="https://pedidos.ohmyfood.online">Ver la carta completa</a></p>
   </div>
 </section>
 
@@ -512,7 +521,7 @@ footer p{margin:.2em 0;opacity:.9}
 <script>{
 const P=[["Costilla ahumada vegana", "Salsa barbacoa, pepinillos y chips, en pan brioche.", "v", "costilla-vegana"], ["Bocadillo de calamares vegano", "Calamares veganos con alioli vegano, en pan brioche.", "v", "calamares-vegano"]];
 const box=document.getElementById('prods');
-const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.jpg" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')};
+const render=f=>{box.innerHTML=P.filter(p=>f=='all'||p[2].split(' ').includes(f)).map(p=>`<a class="prod ${p[2].includes('v')?'isv':''}" href="https://pedidos.ohmyfood.online">${p[3]?`<img src="img/${p[3]}.jpg" alt="${p[0]}" loading="lazy">`:''}<div class="pi"><h3>${p[0]}</h3><p>${p[1]}</p><b>Pedir +</b></div></a>`).join('')+`<a class="more" href="https://pedidos.ohmyfood.online"><img src="img/simbolo.png" alt="" aria-hidden="true"><strong>Jod** está buenísima!</strong><span>Ver la carta completa →</span></a>`};
 render('all');
 const hs=[...document.querySelectorAll('.hero figure .rot')];let hi=0;
 if(hs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{hs[hi].classList.remove('show');hi=(hi+1)%hs.length;hs[hi].classList.add('show')},3200);
