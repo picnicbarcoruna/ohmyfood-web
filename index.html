@@ -394,6 +394,14 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
  .nt{bottom:auto!important;top:76px;left:12px;right:12px}
 }
 @media(max-width:560px){.prods>a{scroll-snap-align:start}.prods{scroll-padding-left:20px}}
+.mq{overflow:hidden;background:var(--navy);color:#fff;padding:18px 0;border-block:3px solid var(--pink);contain:paint}
+.mq-t{display:flex;width:max-content;animation:mq 34s linear infinite;will-change:transform}
+.mq-t span{font-weight:900;font-size:clamp(20px,3vw,30px);white-space:nowrap;padding-right:48px}
+.mq-t span::after{content:"∞";margin-left:48px;color:var(--yel)}
+.mq-t span:nth-child(even){color:var(--pink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq:hover .mq-t{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
 </style>
 </head>
 <body>
@@ -475,6 +483,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
   </div>
 </section>
 
+<div class="mq" aria-label="Frases de Oh My Food"><div class="mq-t"><span>Pedir una burger es como decir te quiero</span><span>Te vas a querer comer una bien grande</span><span>La mejor jalufa directamente a tu keli</span><span>La Coruña se tiñe de rosa</span><span>Jod** está buenísima!</span><span aria-hidden="true">Pedir una burger es como decir te quiero</span><span aria-hidden="true">Te vas a querer comer una bien grande</span><span aria-hidden="true">La mejor jalufa directamente a tu keli</span><span aria-hidden="true">La Coruña se tiñe de rosa</span><span aria-hidden="true">Jod** está buenísima!</span></div></div>
 <section class="pedir" id="pedir">
   <div class="w">
     <img class="stk s3" src="img/peg-vegano.webp" alt="Pegatina: Oh My Food, ¿esto es vegano? ¡Sí! Y está buenísima" loading="lazy">
