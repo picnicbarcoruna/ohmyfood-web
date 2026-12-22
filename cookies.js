@@ -2,7 +2,7 @@
    Nada de Google Analytics se carga hasta que la persona pulsa "Aceptar".
    Con GA_ID vacío no hay medición y tampoco sale el aviso. */
 (() => {
-  const GA_ID = ''; // formato G-XXXXXXXXXX
+  const GA_ID = 'G-MRZRVXZ7ZK'; // formato G-XXXXXXXXXX
   if (!GA_ID) return;
 
   const KEY = 'omf-cookies';
