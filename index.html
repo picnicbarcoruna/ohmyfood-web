@@ -615,7 +615,7 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
     <div><p><b>Visítanos</b></p><p>Av. de Monelos 57, bajo</p><p>15009 A Coruña</p></div>
     <div><p><b>Pide</b></p><p><a href="https://pedidos.ohmyfood.online">pedidos.ohmyfood.online</a></p><p><a href="https://glovoapp.com/es/es/a-coruna/stores/oh-my-food-a-coruna">Glovo</a></p></div>
     <div><p><b>Contacto</b></p><p>981 28 10 02</p><p>info@ohmyfood.online</p><p><a href="https://www.instagram.com/ohmyfood.online/">Instagram</a></p></div>
-    <p style="grid-column:1/-1;margin:0"><a class="btn y" href="https://www.instagram.com/ohmyfood.online/">Síguenos en Instagram</a></p><div class="legal">© Oh My Food · <a href="legal.html#aviso-legal">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a></div>
+    <p style="grid-column:1/-1;margin:0"><a class="btn y" href="https://www.instagram.com/ohmyfood.online/">Síguenos en Instagram</a></p><div class="legal">© Oh My Food · <a href="legal.html#aviso-legal">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a><span data-cookies hidden> · <a href="#">Configurar cookies</a></span></div>
   </div>
 </footer>
 <nav class="dock" aria-label="Navegación móvil"><a href="#carta"><i>☰</i>Carta</a><a href="#veganas"><i>∞</i>Veganas</a><a class="go" href="https://pedidos.ohmyfood.online"><i>+</i>Pedir</a><a href="#instagram"><i>◎</i>Insta</a></nav>
@@ -675,5 +675,6 @@ el.addEventListener('pointerup',()=>{el.classList.remove('drag');el.style.transf
 (()=>{const f=document.getElementById('fab'),h=document.querySelector('.hero');if(!f||!h)return;const on=()=>f.classList.toggle('on',scrollY>h.offsetHeight*.8);addEventListener('scroll',on,{passive:true});on()})();
 </script>
 <a class="fab-order" id="fab" href="https://pedidos.ohmyfood.online" aria-label="Pide a domicilio">🛵 Pide a domicilio</a>
+<script src="cookies.js" defer></script>
 </body>
 </html>
