@@ -1,21 +1,22 @@
 /* Aviso de cookies y medición (Google Analytics 4).
    Nada de Google Analytics se carga hasta que la persona pulsa "Aceptar".
-   Con GA_ID vacío no hay medición y tampoco sale el aviso. */
+   Con GA_ID vacío no hay medición y tampoco sale el aviso.
+   Lo usan www.ohmyfood.online y la zona de pedidos de UpMenu (pedidos.ohmyfood.online):
+   la respuesta se guarda en una cookie del dominio, así solo se pregunta una vez. */
 (() => {
+  if (window.omfCookies) return;
+  window.omfCookies = true;
   const GA_ID = 'G-MRZRVXZ7ZK'; // formato G-XXXXXXXXXX
   if (!GA_ID) return;
 
   const KEY = 'omf-cookies';
-  const VALID_MS = 365 * 864e5; // al año se vuelve a preguntar
+  const VALID_SECONDS = 365 * 86400; // al año se vuelve a preguntar
   const COOKIE_SECONDS = 395 * 86400; // 13 meses
 
-  const read = () => {
-    try {
-      const c = JSON.parse(localStorage.getItem(KEY));
-      return c && Date.now() - c.t < VALID_MS ? c.v : null;
-    } catch (_) { return null; }
-  };
-  const save = v => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch (_) {} };
+  const DOMAIN = /(^|\.)ohmyfood\.online$/.test(location.hostname) ? ';domain=.ohmyfood.online' : '';
+
+  const read = () => (document.cookie.match(/(?:^|; )omf-cookies=(si|no)/) || [])[1];
+  const save = v => { document.cookie = KEY + '=' + v + ';path=/;max-age=' + VALID_SECONDS + ';samesite=lax' + DOMAIN; };
 
   let started = false;
   const start = () => {
@@ -30,12 +31,13 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
+    // UpMenu envía carrito, pago y compra a Google Analytics si esto está activo
+    if (window.com && com.upmenu && com.upmenu.GA4) com.upmenu.GA4.enabled = true;
   };
 
   const clear = () => {
-    const root = location.hostname.replace(/^www\./, '');
     document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => /^_ga/.test(n)).forEach(n => {
-      ['', ';domain=' + location.hostname, ';domain=.' + root].forEach(d => { document.cookie = n + '=;path=/;max-age=0' + d; });
+      ['', ';domain=' + location.hostname, DOMAIN].forEach(d => { document.cookie = n + '=;path=/;max-age=0' + d; });
     });
   };
 
@@ -43,7 +45,7 @@
   document.addEventListener('click', e => {
     if (!started) return;
     const a = e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || a.hostname === location.hostname) return;
     const canal = /pedidos\.ohmyfood/.test(a.href) ? 'web' : /glovoapp/.test(a.href) ? 'glovo' : /apps\.apple/.test(a.href) ? 'app' : '';
     if (canal) gtag('event', 'clic_pedir', { canal, boton: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) });
   });
@@ -69,7 +71,7 @@
     box = document.createElement('section');
     box.className = 'ck';
     box.setAttribute('aria-label', 'Aviso de cookies');
-    box.innerHTML = '<strong>¿Nos dejas contar visitas?</strong><p>Usamos cookies de Google Analytics para saber cuánta gente entra y qué mira. Sin publicidad. <a href="legal.html#cookies">Más información</a></p><div><button type="button" data-v="no">Rechazar</button><button type="button" data-v="si">Aceptar</button></div>';
+    box.innerHTML = '<strong>¿Nos dejas contar visitas?</strong><p>Usamos cookies de Google Analytics para saber cuánta gente entra y qué mira. Sin publicidad. <a href="https://www.ohmyfood.online/legal.html#cookies">Más información</a></p><div><button type="button" data-v="no">Rechazar</button><button type="button" data-v="si">Aceptar</button></div>';
     box.addEventListener('click', e => {
       const v = e.target.dataset.v;
       if (!v) return;
@@ -83,12 +85,15 @@
     document.body.appendChild(box);
   };
 
-  document.querySelectorAll('[data-cookies]').forEach(b => {
-    b.hidden = false;
-    b.addEventListener('click', e => { e.preventDefault(); ask(); });
-  });
+  const init = () => {
+    document.querySelectorAll('[data-cookies]').forEach(b => {
+      b.hidden = false;
+      b.addEventListener('click', e => { e.preventDefault(); ask(); });
+    });
+    if (!read()) ask();
+  };
 
-  const v = read();
-  if (v === 'si') start();
-  else if (!v) ask();
+  if (read() === 'si') start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
