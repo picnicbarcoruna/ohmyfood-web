@@ -51,7 +51,6 @@
   });
 
   const css = `.ck{position:fixed;left:20px;bottom:20px;z-index:45;width:min(430px,calc(100vw - 24px));background:#fff;color:#201460;border:3px solid #FA8CDB;border-radius:24px;padding:20px 22px;box-shadow:0 18px 50px #20146066;font:16px/1.45 Outfit,system-ui,sans-serif}
-.ck strong{display:block;font-size:20px;font-weight:900;margin-bottom:4px}
 .ck p{margin:0 0 14px}
 .ck a{color:inherit;font-weight:700}
 .ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -71,7 +70,7 @@
     box = document.createElement('section');
     box.className = 'ck';
     box.setAttribute('aria-label', 'Aviso de cookies');
-    box.innerHTML = '<strong>¿Nos dejas contar visitas?</strong><p>Usamos cookies de Google Analytics para saber cuánta gente entra y qué mira. Sin publicidad. <a href="https://www.ohmyfood.online/legal.html#cookies">Más información</a></p><div><button type="button" data-v="no">Rechazar</button><button type="button" data-v="si">Aceptar</button></div>';
+    box.innerHTML = '<p>Usamos cookies para saber cuántas visitas tenemos. <a href="https://www.ohmyfood.online/legal.html#cookies">Más info</a></p><div><button type="button" data-v="no">Rechazar</button><button type="button" data-v="si">Aceptar</button></div>';
     box.addEventListener('click', e => {
       const v = e.target.dataset.v;
       if (!v) return;
